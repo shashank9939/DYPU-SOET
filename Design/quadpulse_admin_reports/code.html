@@ -1,0 +1,334 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuadPulse — Admin Reports</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0037B0',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1D4ED8',
+        'on-primary-container': '#CAD3FF',
+        'primary-95': '#EFEFFF',
+        'secondary': '#855300',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FEA619',
+        'on-secondary-container': '#684000',
+        'secondary-95': '#FFEEDE',
+        'tertiary': '#7F2500',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#A73400',
+        'on-tertiary-container': '#FFC9B7',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#F7F9FB',
+        'on-background': '#191C1E',
+        'surface': '#F7F9FB',
+        'surface-dim': '#D8DADC',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F2F4F6',
+        'surface-container': '#ECEEF0',
+        'surface-container-high': '#E6E8EA',
+        'surface-container-highest': '#E0E3E5',
+        'on-surface': '#191C1E',
+        'surface-variant': '#E0E1F4',
+        'on-surface-variant': '#434655',
+        'outline': '#747686',
+        'outline-variant': '#C4C5D7',
+        'inverse-surface': '#2D3133',
+        'inverse-on-surface': '#EFF1F3',
+        'inverse-primary': '#B7C4FF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Hanken Grotesk"', 'sans-serif'],
+        'headline': ['"Hanken Grotesk"', 'sans-serif'],
+        'title': ['"Hanken Grotesk"', 'sans-serif'],
+        'body': ['"Outfit"', 'sans-serif'],
+        'label': ['"Outfit"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@700;800&amp;family=Outfit:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Sticky Top Navbar (Identical Shell) -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="max-w-[1360px] mx-auto px-6 h-16 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-8">
+          <a href="../student-discover/StudentDiscover.html" class="flex items-center gap-2.5">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary text-on-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bolt</span>
+            </span>
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">QuadPulse</span>
+          </a>
+          <nav aria-label="Primary" class="hidden md:flex items-center gap-2">
+            <a href="../student-discover/StudentDiscover.html" class="px-4 py-2 rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Discover Events</span>
+            </a>
+            <a href="../organizer-studio/OrganizerStudio.html" class="px-4 py-2 rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Organizer Studio</span>
+            </a>
+            <a href="#reports" class="px-4 py-2 rounded-full bg-primary-95 text-primary font-label text-label-lg">
+              <span data-design-text-token="label-lg">Admin Reports</span>
+            </a>
+          </nav>
+        </div>
+
+        <!-- Corner Auth-Free Dropdowns: Role Switcher + DB User ID Switcher -->
+        <div class="flex items-center gap-3">
+          <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-low border border-outline-variant hover:border-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Role</span>
+            <select aria-label="Switch active role" class="bg-transparent border-none p-0 pr-6 font-label text-label-lg text-on-surface focus:ring-0 cursor-pointer">
+              <option value="student">Student</option>
+              <option value="organizer">Organizer</option>
+              <option value="admin" selected>Admin</option>
+            </select>
+          </label>
+
+          <label data-component-id="select-native-id" data-component-type="select" data-component-variant="native" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary-95 border border-outline-variant hover:border-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-primary">User ID</span>
+            <select aria-label="Switch database user ID" class="bg-transparent border-none p-0 pr-6 font-mono text-mono-md text-on-surface focus:ring-0 cursor-pointer tabular-nums">
+              <option value="usr_0d7c55e9" selected>usr_0d7c55e9 · dean.patel@uni.edu</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="reports" class="flex-1 max-w-[1360px] w-full mx-auto px-6 py-8 flex flex-col gap-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-balance">Campus Event Reports</h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty mt-1">
+            Platform-wide attendance, capacity utilization, and registration health across all university organizations.
+          </p>
+        </div>
+        <div class="flex items-center gap-2 px-4 py-2 rounded-full bg-surface-container-low border border-outline-variant">
+          <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant">users · events · registrations</span>
+        </div>
+      </div>
+
+      <!-- 4 KPI Summary Cards -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest rounded-xl border border-outline-variant p-6 flex flex-col justify-between gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Total Events</span>
+            <span class="material-symbols-outlined text-primary text-[22px]" aria-hidden="true">event</span>
+          </div>
+          <p data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface tabular-nums">18</p>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-success">+4 published this week</span>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest rounded-xl border border-outline-variant p-6 flex flex-col justify-between gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Total Registrations</span>
+            <span class="material-symbols-outlined text-primary text-[22px]" aria-hidden="true">how_to_reg</span>
+          </div>
+          <p data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface tabular-nums">842</p>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-success">96.8% 201 Created rate</span>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest rounded-xl border border-outline-variant p-6 flex flex-col justify-between gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Avg. Capacity Fill</span>
+            <span class="material-symbols-outlined text-secondary text-[22px]" aria-hidden="true">donut_large</span>
+          </div>
+          <p data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface tabular-nums">86.4%</p>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Across 974 total seats</span>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest rounded-xl border border-outline-variant p-6 flex flex-col justify-between gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">409 Duplicate Attempts</span>
+            <span class="material-symbols-outlined text-error text-[22px]" aria-hidden="true">block</span>
+          </div>
+          <p data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface tabular-nums">3.2%</p>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Prevented by unique constraint</span>
+        </article>
+      </section>
+
+      <!-- Capacity Utilization & Role Breakdown -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-8 bg-surface-container-lowest rounded-xl border border-outline-variant p-6 flex flex-col gap-5">
+          <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Top Events by Seat Utilization</h2>
+          <div class="flex flex-col gap-4">
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">AI &amp; Robotics Spring Hackathon</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">114 / 120 (95%)</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-surface-container-high overflow-hidden">
+                <div class="h-full rounded-full bg-primary" style="width: 95%;"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Design Critique Jam</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">32 / 40 (80%)</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-surface-container-high overflow-hidden">
+                <div class="h-full rounded-full bg-primary" style="width: 80%;"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Campus Founders Mixer</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">45 / 60 (75%)</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-surface-container-high overflow-hidden">
+                <div class="h-full rounded-full bg-secondary-container" style="width: 75%;"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Rooftop Indie Acoustic Night</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">54 / 80 (68%)</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-surface-container-high overflow-hidden">
+                <div class="h-full rounded-full bg-secondary-container" style="width: 68%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 bg-surface-container-lowest rounded-xl border border-outline-variant p-6 flex flex-col justify-between gap-4">
+          <div>
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Registrations by Role</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant mt-1">Breakdown of active attendees across `users.role`.</p>
+          </div>
+          <div class="flex flex-col gap-4">
+            <div class="p-4 rounded-xl bg-primary-95 flex items-center justify-between">
+              <span data-design-text-token="title-md" class="font-body text-title-md text-primary">Students</span>
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-primary tabular-nums">78%</span>
+            </div>
+            <div class="p-4 rounded-xl bg-secondary-95 flex items-center justify-between">
+              <span data-design-text-token="title-md" class="font-body text-title-md text-secondary">Organizers</span>
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-secondary tabular-nums">22%</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Event Audit Report Table -->
+      <section data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden">
+        <div class="px-5 py-4 border-b border-outline-variant flex items-center justify-between gap-2">
+          <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Event &amp; Capacity Audit Log</h2>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Synced with PostgreSQL</span>
+        </div>
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-surface-container-low border-b border-outline-variant">
+            <tr>
+              <th scope="col" class="px-5 py-3.5 text-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Event ID</span></th>
+              <th scope="col" class="px-5 py-3.5 text-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Title</span></th>
+              <th scope="col" class="px-5 py-3.5 text-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Organizer ID</span></th>
+              <th scope="col" class="px-5 py-3.5 text-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Seats Filled</span></th>
+              <th scope="col" class="px-5 py-3.5 text-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Status</span></th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-outline-variant">
+            <tr class="hover:bg-surface-container-low">
+              <td class="px-5 py-4 font-mono text-mono-md text-on-surface tabular-nums">evt_8f2a91c0</td>
+              <td class="px-5 py-4 font-body text-body-md text-on-surface">AI &amp; Robotics Spring Hackathon</td>
+              <td class="px-5 py-4 font-mono text-mono-md text-on-surface-variant tabular-nums">usr_4b1e88a2</td>
+              <td class="px-5 py-4 font-mono text-mono-md text-on-surface tabular-nums">114 / 120</td>
+              <td class="px-5 py-4"><span class="font-label text-label-md px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container">filling_fast</span></td>
+            </tr>
+            <tr class="hover:bg-surface-container-low">
+              <td class="px-5 py-4 font-mono text-mono-md text-on-surface tabular-nums">evt_3d9c10b4</td>
+              <td class="px-5 py-4 font-body text-body-md text-on-surface">Rooftop Indie Acoustic Night</td>
+              <td class="px-5 py-4 font-mono text-mono-md text-on-surface-variant tabular-nums">usr_4b1e88a2</td>
+              <td class="px-5 py-4 font-mono text-mono-md text-on-surface tabular-nums">54 / 80</td>
+              <td class="px-5 py-4"><span class="font-label text-label-md px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container">open</span></td>
+            </tr>
+            <tr class="hover:bg-surface-container-low">
+              <td class="px-5 py-4 font-mono text-mono-md text-on-surface tabular-nums">evt_5a1e77d2</td>
+              <td class="px-5 py-4 font-body text-body-md text-on-surface">Design Critique Jam</td>
+              <td class="px-5 py-4 font-mono text-mono-md text-on-surface-variant tabular-nums">usr_8c2f10a9</td>
+              <td class="px-5 py-4 font-mono text-mono-md text-on-surface tabular-nums">32 / 40</td>
+              <td class="px-5 py-4"><span class="font-label text-label-md px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container">open</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>

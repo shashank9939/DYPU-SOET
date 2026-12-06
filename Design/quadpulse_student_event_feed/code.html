@@ -1,0 +1,501 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuadPulse — Student Event Feed</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0037B0',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1D4ED8',
+        'on-primary-container': '#CAD3FF',
+        'primary-95': '#EFEFFF',
+        'secondary': '#855300',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FEA619',
+        'on-secondary-container': '#684000',
+        'secondary-95': '#FFEEDE',
+        'tertiary': '#7F2500',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#A73400',
+        'on-tertiary-container': '#FFC9B7',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#F7F9FB',
+        'on-background': '#191C1E',
+        'surface': '#F7F9FB',
+        'surface-dim': '#D8DADC',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F2F4F6',
+        'surface-container': '#ECEEF0',
+        'surface-container-high': '#E6E8EA',
+        'surface-container-highest': '#E0E3E5',
+        'on-surface': '#191C1E',
+        'surface-variant': '#E0E1F4',
+        'on-surface-variant': '#434655',
+        'outline': '#747686',
+        'outline-variant': '#C4C5D7',
+        'inverse-surface': '#2D3133',
+        'inverse-on-surface': '#EFF1F3',
+        'inverse-primary': '#B7C4FF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Hanken Grotesk"', 'sans-serif'],
+        'headline': ['"Hanken Grotesk"', 'sans-serif'],
+        'title': ['"Hanken Grotesk"', 'sans-serif'],
+        'body': ['"Outfit"', 'sans-serif'],
+        'label': ['"Outfit"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@700;800&amp;family=Outfit:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Sticky Top Navbar -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="max-w-[1360px] mx-auto px-6 h-16 flex items-center justify-between gap-4">
+        <!-- Brand + Nav -->
+        <div class="flex items-center gap-8">
+          <a href="#" class="flex items-center gap-2.5">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary text-on-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bolt</span>
+            </span>
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">QuadPulse</span>
+          </a>
+          <nav aria-label="Primary" class="hidden md:flex items-center gap-2">
+            <a href="#discover" class="px-4 py-2 rounded-full bg-primary-95 text-primary font-label text-label-lg">
+              <span data-design-text-token="label-lg">Discover Events</span>
+            </a>
+            <a href="../organizer-studio/OrganizerStudio.html" class="px-4 py-2 rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Organizer Studio</span>
+            </a>
+            <a href="../admin-reports/AdminReports.html" class="px-4 py-2 rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Admin Reports</span>
+            </a>
+          </nav>
+        </div>
+
+        <!-- Corner Auth-Free Dropdowns: Role Switcher + DB User ID Switcher -->
+        <div class="flex items-center gap-3">
+          <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-low border border-outline-variant hover:border-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Role</span>
+            <select id="roleSwitcher" aria-label="Switch active role" class="bg-transparent border-none p-0 pr-6 font-label text-label-lg text-on-surface focus:ring-0 cursor-pointer">
+              <option value="student" selected>Student</option>
+              <option value="organizer">Organizer</option>
+              <option value="admin">Admin</option>
+            </select>
+          </label>
+
+          <label data-component-id="select-native-id" data-component-type="select" data-component-variant="native" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary-95 border border-outline-variant hover:border-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-primary">User ID</span>
+            <select id="userIdSwitcher" aria-label="Switch database user ID" class="bg-transparent border-none p-0 pr-6 font-mono text-mono-md text-on-surface focus:ring-0 cursor-pointer tabular-nums">
+              <option value="usr_9f8a12d4" selected>usr_9f8a12d4 · maya.chen@uni.edu</option>
+              <option value="usr_3c4d71b0">usr_3c4d71b0 · liam.okafor@uni.edu</option>
+              <option value="usr_7e2b44f9">usr_7e2b44f9 · priya.nair@uni.edu</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </header>
+
+    <!-- Live API Feedback Toast -->
+    <div id="apiToast" class="hidden fixed bottom-6 right-6 z-40 max-w-md px-5 py-3.5 rounded-xl bg-inverse-surface text-inverse-on-surface border border-outline-variant flex items-center gap-3">
+      <span id="apiToastIcon" class="material-symbols-outlined text-secondary-container text-[20px]" aria-hidden="true">check_circle</span>
+      <div class="flex flex-col">
+        <span id="apiToastTitle" data-design-text-token="label-lg" class="font-label text-label-lg">201 Created</span>
+        <span id="apiToastBody" data-design-text-token="body-sm" class="font-body text-body-sm">Seat reserved via POST /api/registrations</span>
+      </div>
+    </div>
+
+    <!-- Main Workspace -->
+    <main id="discover" class="flex-1 max-w-[1360px] w-full mx-auto px-6 py-8">
+      <!-- Page Header + Endpoint Status Strip -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-balance">Campus Events, Zero Friction</h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty mt-1">
+            Browse live student events, track real-time seat capacity, and lock your spot in one click.
+          </p>
+        </div>
+        <div class="flex items-center gap-2 px-4 py-2 rounded-full bg-surface-container-low border border-outline-variant">
+          <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant">GET /api/events · POST /api/registrations</span>
+        </div>
+      </div>
+
+      <!-- 12-Column Grid: Left Retention & My Registrations Rail (4 cols) + Event Discovery Feed (8 cols) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left Rail -->
+        <aside class="lg:col-span-4 flex flex-col gap-6">
+          <!-- Retention Streak Card -->
+          <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6 flex flex-col gap-4">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span data-design-text-token="label-md" class="font-label text-label-md px-3 py-1 rounded-full bg-secondary-95 text-secondary">Campus Streak</span>
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface mt-3">4-Week Active Explorer</h2>
+              </div>
+              <span class="material-symbols-outlined text-secondary text-[28px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_fire_department</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              Attend 1 more event this week to unlock Priority Seat Pass for Spring Finals Week.
+            </p>
+            <div class="flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Monthly Goal</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-primary tabular-nums">3 / 4 events</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-surface-container-high overflow-hidden">
+                <div class="h-full rounded-full bg-secondary-container" style="width: 75%;"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- My Registrations (GET /api/me/registrations) -->
+          <section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6 flex flex-col gap-4">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">My Registrations</h2>
+                <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">GET /api/me/registrations</p>
+              </div>
+              <span id="myRegCount" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-[28px] h-7 px-2.5 rounded-full bg-primary text-on-primary tabular-nums font-label text-label-md">2</span>
+            </div>
+
+            <div id="myRegistrationsList" class="flex flex-col gap-3">
+              <div data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="bg-surface-container-low rounded-xl border border-outline-variant p-4 flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Design Critique Jam</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container">Confirmed</span>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">reg_71c2a901</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Dec 05, 18:20</span>
+                </div>
+              </div>
+
+              <div data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="bg-surface-container-low rounded-xl border border-outline-variant p-4 flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Campus Founders Mixer</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container">Confirmed</span>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">reg_44b9e112</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Dec 04, 14:05</span>
+                </div>
+              </div>
+            </div>
+          </section>
+        </aside>
+
+        <!-- Main Event Feed -->
+        <section class="lg:col-span-8 flex flex-col gap-6">
+          <!-- Featured Hero Event Card -->
+          <article class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden grid grid-cols-1 md:grid-cols-12">
+            <div class="md:col-span-5">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA6XZixbbBR0Y7MQHN2uTc9HQMCcWXZjMoY8ubgf93FVvGPZd3zcufSuVsMje1pLKOgRQjLgt4Gxi3Q4NLPbbPxORZr_8_4xwXIB7131kvGGc5PmUr8j8HoLJtxGN1X3vdNqOWvtUXbT5RcX5C3S5qhh17kalj7Kkgi7JucQOEeEtu_PFDVBjyuVgVmkgp0R0VVZIFK6lEdWfk45qgX1HPOmfIQ9QjTwiuZeamW3ikkRJrVl2aqDGFJBo0" alt="University students collaborating at the AI and Robotics Spring Hackathon" class="w-full h-64 md:h-full object-cover">
+            </div>
+            <div class="md:col-span-7 p-6 flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-md">Filling Fast · 6 seats left</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">evt_8f2a91c0</span>
+                </div>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface text-balance mt-1">AI &amp; Robotics Spring Hackathon</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                  24-hour hardware &amp; agent sprint in Gates Hall 104. Free midnight ramen, mentor office hours, and $3,500 in lab grants.
+                </p>
+              </div>
+
+              <div class="flex flex-col gap-2">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Live Capacity</span>
+                  <span id="cap-evt_8f2a91c0" data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">114 / 120 seats</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-surface-container-high overflow-hidden">
+                  <div id="bar-evt_8f2a91c0" class="h-full rounded-full bg-primary" style="width: 95%;"></div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3 pt-1">
+                <button type="button" onclick="registerEvent(&#39;evt_8f2a91c0&#39;, &#39;AI &amp; Robotics Spring Hackathon&#39;, 120)" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-primary text-on-primary hover:bg-primary-container transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Register Seat</span>
+                </button>
+                <button type="button" onclick="openDetailModal(&#39;evt_8f2a91c0&#39;, &#39;AI &amp; Robotics Spring Hackathon&#39;, &#39;usr_4b1e88a2&#39;, 120, 114, &#39;open&#39;)" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant hover:border-primary hover:bg-primary-95 transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">View Details</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Filter Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Upcoming This Week</h2>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" class="px-4 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md">All Events (4)</button>
+              <button type="button" class="px-4 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:border-primary font-label text-label-md">Open</button>
+              <button type="button" class="px-4 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:border-primary font-label text-label-md">Filling Fast</button>
+            </div>
+          </div>
+
+          <!-- 2-Column Event Cards Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+            <!-- Card 1 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-container-lowest rounded-xl border border-outline-variant hover:border-primary overflow-hidden flex flex-col justify-between transition-colors duration-state-change">
+              <div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBKNpxSrNZFPEgLWeQMgSAeLAKXpwyeqk7bk33kw5fCBW8GzhvDl9v5bD4EkSMDu0zU1DPGCTKuIX2Uc9Elm5zmnDUGnHtZF3UYw_GXpTIZPtNVWsB3kU9lMPbDd1EAoyfJaeI_uQkGhW_vbyLEjvSo8PIhwOxOLQ_y3R7mVLTwxp9UAuVcaG_xON9SmiXC9IErTD83PTmJb8aW3fwtWMlb8_NrhjRc-t42aDbJenABkd8px95vPfH_5AGA" alt="Students gathered at the Rooftop Indie Acoustic Night" class="w-full h-44 object-cover">
+                <div class="p-6 flex flex-col gap-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <span data-design-text-token="label-md" class="font-label text-label-md px-3 py-1 rounded-full bg-success-container text-on-success-container">Open</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">evt_3d9c10b4</span>
+                  </div>
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface text-balance">Rooftop Indie Acoustic Night</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Student Union Terrace · Fri 7:30 PM</p>
+                  <div class="flex flex-col gap-1.5 pt-1">
+                    <div class="flex items-center justify-between">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Capacity</span>
+                      <span id="cap-evt_3d9c10b4" data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">54 / 80 seats</span>
+                    </div>
+                    <div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
+                      <div id="bar-evt_3d9c10b4" class="h-full rounded-full bg-primary" style="width: 67.5%;"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <footer class="px-6 pb-6 flex items-center gap-3">
+                <button type="button" onclick="registerEvent(&#39;evt_3d9c10b4&#39;, &#39;Rooftop Indie Acoustic Night&#39;, 80)" class="flex-1 inline-flex items-center justify-center px-4 py-2.5 rounded-full bg-primary text-on-primary hover:bg-primary-container transition-colors duration-state-change font-label text-label-lg">Register Seat</button>
+                <button type="button" onclick="openDetailModal(&#39;evt_3d9c10b4&#39;, &#39;Rooftop Indie Acoustic Night&#39;, &#39;usr_4b1e88a2&#39;, 80, 54, &#39;open&#39;)" class="inline-flex items-center justify-center px-4 py-2.5 rounded-full bg-surface-container-low text-on-surface hover:bg-surface-container-high transition-colors duration-state-change font-label text-label-lg">Details</button>
+              </footer>
+            </article>
+
+            <!-- Card 2 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-container-lowest rounded-xl border border-outline-variant hover:border-primary overflow-hidden flex flex-col justify-between transition-colors duration-state-change">
+              <div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAFh6_eB7Q6q5EnXdu4_pTJldQrgsKY7kUO2GAuIOMfJassYqv-Nh8BkqIshadjWxAjY15jTsbVtDxOr_w5i3z0BY6GgxCXUPDRojQb8UC-A4F-_I8aUKL8WGPAp5deDxbCpOdrKI57ySlpbd1QHPzm0z_ifDgW3D6KH16Trz3dzxtvcqTRIQTruyVVDdYMPXkoQrEj1YWMhaBaOmF-mvlJlBqMpiGZkWhJA4FDrICm0zCnGxiWf2aCVUg4" alt="Students pinning wireframes during the Design Critique Jam" class="w-full h-44 object-cover">
+                <div class="p-6 flex flex-col gap-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <span data-design-text-token="label-md" class="font-label text-label-md px-3 py-1 rounded-full bg-primary-95 text-primary">Registered</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">evt_5a1e77d2</span>
+                  </div>
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface text-balance">Design Critique Jam</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">d.school Studio 2 · Sat 2:00 PM</p>
+                  <div class="flex flex-col gap-1.5 pt-1">
+                    <div class="flex items-center justify-between">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Capacity</span>
+                      <span id="cap-evt_5a1e77d2" data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">32 / 40 seats</span>
+                    </div>
+                    <div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
+                      <div id="bar-evt_5a1e77d2" class="h-full rounded-full bg-primary" style="width: 80%;"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <footer class="px-6 pb-6 flex items-center gap-3">
+                <button type="button" onclick="registerEvent(&#39;evt_5a1e77d2&#39;, &#39;Design Critique Jam&#39;, 40)" class="flex-1 inline-flex items-center justify-center px-4 py-2.5 rounded-full bg-surface-container-high text-on-surface hover:bg-error-container hover:text-on-error-container transition-colors duration-state-change font-label text-label-lg">Already Registered</button>
+                <button type="button" onclick="openDetailModal(&#39;evt_5a1e77d2&#39;, &#39;Design Critique Jam&#39;, &#39;usr_8c2f10a9&#39;, 40, 32, &#39;open&#39;)" class="inline-flex items-center justify-center px-4 py-2.5 rounded-full bg-surface-container-low text-on-surface hover:bg-surface-container-high transition-colors duration-state-change font-label text-label-lg">Details</button>
+              </footer>
+            </article>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Event Details Modal (GET /api/events/{id}) -->
+    <div id="detailModal" class="hidden fixed inset-0 z-50 bg-on-surface/40 flex items-center justify-center p-6">
+      <div class="bg-surface-container-lowest rounded-xl border border-outline-variant max-w-lg w-full p-6 flex flex-col gap-5">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">GET /api/events/<span id="modalEventId">evt_8f2a91c0</span></span>
+            <h2 id="modalTitle" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface mt-1">Event Title</h2>
+          </div>
+          <button type="button" onclick="closeDetailModal()" aria-label="Close details" class="w-9 h-9 rounded-full bg-surface-container-low text-on-surface hover:bg-surface-container-high inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div class="bg-surface-container-low rounded-lg p-4 grid grid-cols-2 gap-3">
+          <div>
+            <span data-design-text-token="label-sm" class="font-label text-label-md text-on-surface-variant">Organizer ID</span>
+            <p id="modalOrgId" data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">usr_4b1e88a2</p>
+          </div>
+          <div>
+            <span data-design-text-token="label-sm" class="font-label text-label-md text-on-surface-variant">Status</span>
+            <p id="modalStatus" data-design-text-token="label-md" class="font-label text-label-md text-success">open</p>
+          </div>
+          <div>
+            <span data-design-text-token="label-sm" class="font-label text-label-md text-on-surface-variant">Capacity</span>
+            <p id="modalCap" data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">114 / 120</p>
+          </div>
+          <div>
+            <span data-design-text-token="label-sm" class="font-label text-label-md text-on-surface-variant">Endpoint</span>
+            <p data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface">POST /api/registrations</p>
+          </div>
+        </div>
+        <div class="flex justify-end gap-3">
+          <button type="button" onclick="closeDetailModal()" class="px-5 py-2 rounded-full bg-surface-container-low text-on-surface font-label text-label-lg">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const registeredEvents = new Set(['evt_5a1e77d2', 'evt_9c33d01e']);
+    const eventCounts = {
+      'evt_8f2a91c0': 114,
+      'evt_3d9c10b4': 54,
+      'evt_5a1e77d2': 32
+    };
+
+    const usersByRole = {
+      student: [
+        { id: 'usr_9f8a12d4', email: 'maya.chen@uni.edu' },
+        { id: 'usr_3c4d71b0', email: 'liam.okafor@uni.edu' },
+        { id: 'usr_7e2b44f9', email: 'priya.nair@uni.edu' }
+      ],
+      organizer: [
+        { id: 'usr_4b1e88a2', email: 'alex.rivera@uni.edu' },
+        { id: 'usr_8c2f10a9', email: 'sofia.kim@uni.edu' }
+      ],
+      admin: [
+        { id: 'usr_0d7c55e9', email: 'dean.patel@uni.edu' }
+      ]
+    };
+
+    document.getElementById('roleSwitcher').addEventListener('change', function (e) {
+      const role = e.target.value;
+      const select = document.getElementById('userIdSwitcher');
+      select.innerHTML = '';
+      usersByRole[role].forEach(u => {
+        const opt = document.createElement('option');
+        opt.value = u.id;
+        opt.textContent = `${u.id} · ${u.email}`;
+        select.appendChild(opt);
+      });
+      showToast('Role Switched', `Active role: ${role.toUpperCase()} (${usersByRole[role][0].id})`, 'info');
+    });
+
+    function showToast(title, body, type) {
+      const toast = document.getElementById('apiToast');
+      const icon = document.getElementById('apiToastIcon');
+      document.getElementById('apiToastTitle').textContent = title;
+      document.getElementById('apiToastBody').textContent = body;
+      icon.textContent = type === 'error' ? 'error' : 'check_circle';
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3200);
+    }
+
+    function registerEvent(eventId, title, capacity) {
+      if (registeredEvents.has(eventId)) {
+        showToast('409 Conflict', `Already registered for ${title} (${eventId})`, 'error');
+        return;
+      }
+      registeredEvents.add(eventId);
+      eventCounts[eventId] = Math.min(capacity, (eventCounts[eventId] || 0) + 1);
+      const capEl = document.getElementById('cap-' + eventId);
+      const barEl = document.getElementById('bar-' + eventId);
+      if (capEl) capEl.textContent = `${eventCounts[eventId]} / ${capacity} seats`;
+      if (barEl) barEl.style.width = `${Math.round((eventCounts[eventId] / capacity) * 100)}%`;
+
+      const list = document.getElementById('myRegistrationsList');
+      const card = document.createElement('div');
+      card.className = 'bg-surface-container-low rounded-xl border border-outline-variant p-4 flex flex-col gap-1.5';
+      card.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-body text-title-md text-on-surface">${title}</span>
+          <span class="font-label text-label-md px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container">Confirmed</span>
+        </div>
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">reg_${Math.random().toString(16).slice(2, 10)}</span>
+          <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Just now</span>
+        </div>
+      `;
+      list.prepend(card);
+      document.getElementById('myRegCount').textContent = list.children.length;
+      showToast('201 Created', `Seat reserved for ${title} via POST /api/registrations`, 'success');
+    }
+
+    function openDetailModal(id, title, orgId, cap, count, status) {
+      document.getElementById('modalEventId').textContent = id;
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalOrgId').textContent = orgId;
+      document.getElementById('modalStatus').textContent = status;
+      document.getElementById('modalCap').textContent = `${eventCounts[id] || count} / ${cap}`;
+      document.getElementById('detailModal').classList.remove('hidden');
+    }
+
+    function closeDetailModal() {
+      document.getElementById('detailModal').classList.add('hidden');
+    }
+  </script>
+
+
+</body></html>
